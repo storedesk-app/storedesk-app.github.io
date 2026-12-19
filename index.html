@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'self' https://apis.google.com; connect-src https://api.github.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com; frame-src https://*.firebaseapp.com https://accounts.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>StoreDesk · Download for Windows</title>
@@ -92,6 +92,26 @@
   .hero p.lead { margin: 0 0 26px; font-size: 18px; color: var(--text-2); max-width: 620px; }
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .meta { margin-top: 12px; font-size: 13px; color: var(--text-3); }
+  .meta:empty { display: none; }
+  /* sign-in and access, same look as the app's sign-in screen */
+  .btn-google { background: #fff; color: #1f1f1f; border-color: #747775; gap: 12px; padding: 0 24px 0 18px; }
+  .btn-google:hover { background: #f6f8fc; box-shadow: var(--shadow-1); }
+  .btn-google:disabled { opacity: .6; cursor: default; }
+  .btn-google svg { flex-shrink: 0; }
+  @media (prefers-color-scheme: dark) { .btn-google { background: #131314; color: #e3e3e3; border-color: #8e918f; } .btn-google:hover { background: #1e1f20; } }
+  .checking { display: flex; align-items: center; gap: 10px; color: var(--text-2); height: 52px; }
+  .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--primary-soft); border-top-color: var(--primary); animation: spin .8s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .who { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 4px 14px 4px 4px; border: 1px solid var(--outline-soft); border-radius: 22px; background: var(--surface); font-size: 13px; color: var(--text-2); }
+  .who .avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); font-weight: 600; font-size: 13px; }
+  .who b { color: var(--text); font-weight: 600; }
+  .link { border: none; background: none; padding: 0 0 0 4px; font: inherit; font-weight: 600; color: var(--primary); cursor: pointer; }
+  .link:hover { text-decoration: underline; }
+  .gate-box { display: flex; gap: 14px; align-items: flex-start; max-width: 520px; padding: 18px 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--outline-soft); box-shadow: var(--shadow-1); }
+  .gate-box b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .gate-box span { color: var(--text-2); font-size: 14px; }
+  .gate-ico { width: 44px; height: 44px; border-radius: 50%; display: grid !important; place-items: center; background: var(--primary-soft); color: var(--on-primary-soft) !important; flex-shrink: 0; }
+  .gate-err { margin-top: 10px; font-size: 13px; color: var(--c-red); }
   .shot {
     display: block; width: 100%; height: auto; border-radius: 16px 16px 0 0; box-shadow: var(--shadow-3); border: 1px solid var(--outline-soft); border-bottom: none;
     background: var(--surface-2);
@@ -150,12 +170,10 @@
         </span>
         <h1>The desk app for your book and stationery shop</h1>
         <p class="lead">Subscriptions, bills, documents and sheets in one place, on your own computer. <span class="ml">മലയാളത്തിലും ഉപയോഗിക്കാം.</span></p>
-        <div class="cta">
-          <a class="btn btn-primary btn-lg" id="dl" href="https://github.com/storedesk-app/storedesk-app.github.io/releases/latest">
-            <svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
-          <a class="btn btn-outline" href="#install">How to install</a>
+        <div id="gate">
+          <div class="checking"><span class="spinner"></span>Loading…</div>
         </div>
-        <div class="meta" id="meta">64-bit · installs in a minute</div>
+        <div class="meta" id="meta"></div>
       </div>
       <div>
         <img class="shot shot-light" src="app-light.png" alt="StoreDesk making a bill, light mode" width="1920" height="1129">
@@ -192,7 +210,7 @@
         </div>
         <div class="feat">
           <div class="qi" style="background:var(--tint-red);color:var(--c-red)"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <b>Works offline</b><span>Everything stays on the computer. No account, no internet needed.</span>
+          <b>Private and offline</b><span>Only people you add see your store. Keeps working without internet.</span>
         </div>
         <div class="feat">
           <div class="qi" style="background:var(--tint-amber);color:var(--c-amber)"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg></div>
@@ -205,9 +223,10 @@
       <div class="card">
         <h2>How to install</h2>
         <ol class="steps">
-          <li><span class="num">1</span><span>Click <b>Download for Windows</b> and open the file when it finishes.</span></li>
+          <li><span class="num">1</span><span>Sign in with Google above, click <b>Download for Windows</b> and open the file when it finishes.</span></li>
           <li><span class="num">2</span><span>If Windows shows <b>“Windows protected your PC”</b>, click <b>More info</b>, then <b>Run anyway</b>.</span></li>
           <li><span class="num">3</span><span>Follow the installer. StoreDesk gets a shortcut on the desktop and in the Start menu.</span></li>
+          <li><span class="num">4</span><span>Open StoreDesk, sign in with the same Google account, and choose or create your store.</span></li>
         </ol>
         <div class="note">
           <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
@@ -216,8 +235,8 @@
       </div>
       <div class="card">
         <h2>Your data</h2>
-        <p>Shop data lives in <kbd>Documents\StoreDesk Data</kbd> on each computer.</p>
-        <p>Use <b>Settings → Back up now</b> to copy it to a pen drive. Reinstalling keeps your data.</p>
+        <p>Each store is kept online and only its members can open it. Admins add members by their Gmail address in <b>Settings → Members</b>.</p>
+        <p>Every computer also keeps a copy in <kbd>Documents\StoreDesk Data</kbd>, so StoreDesk works without internet and uploads changes later.</p>
       </div>
     </section>
   </div>
@@ -227,18 +246,6 @@
   <span>StoreDesk Beta</span>
 </footer>
 
-<script>
-  // Point the button straight at the newest installer. If GitHub can't be reached, it keeps its link to the releases page.
-  fetch('https://api.github.com/repos/storedesk-app/storedesk-app.github.io/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(rel => {
-      const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
-      if (!exe || !/^https:\/\/github\.com\//.test(exe.browser_download_url)) return;
-      document.getElementById('dl').href = exe.browser_download_url;
-      const mb = Math.round(exe.size / 1048576);
-      document.getElementById('meta').textContent = 'Version ' + String(rel.tag_name).replace(/^v/, '') + ' · ' + mb + ' MB · 64-bit';
-    })
-    .catch(() => {});
-</script>
+<script type="module" src="auth.js"></script>
 </body>
 </html>
