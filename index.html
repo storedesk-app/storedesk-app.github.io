@@ -61,6 +61,7 @@
   .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 18px; letter-spacing: -.2px; }
   .brand img { width: 40px; height: 40px; filter: drop-shadow(0 3px 6px rgba(26,115,232,.3)); }
   .grow { flex: 1; }
+  .beta { font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--on-primary-soft); background: var(--primary-soft); padding: 3px 8px; border-radius: 10px; }
 
   /* buttons: same shapes as the app */
   .btn {
@@ -135,10 +136,8 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./"><img src="logo.svg" alt="">StoreDesk</a>
+  <a class="brand" href="./"><img src="logo.svg" alt="">StoreDesk<span class="beta">Beta</span></a>
   <div class="grow"></div>
-  <a class="btn btn-text" href="https://github.com/storedesk-app/storedesk-app.github.io/releases">
-    <svg class="i" viewBox="0 0 24 24"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><span>All versions</span></a>
 </header>
 
 <main>
@@ -147,7 +146,7 @@
       <div class="hero-text">
         <span class="eyebrow">
           <svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
-          Free · Windows 10 and 11
+          Beta · Windows 10 and 11
         </span>
         <h1>The desk app for your book and stationery shop</h1>
         <p class="lead">Subscriptions, bills, documents and sheets in one place, on your own computer. <span class="ml">മലയാളത്തിലും ഉപയോഗിക്കാം.</span></p>
@@ -156,7 +155,7 @@
             <svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
           <a class="btn btn-outline" href="#install">How to install</a>
         </div>
-        <div class="meta" id="meta">64-bit · installs in a minute · updates itself</div>
+        <div class="meta" id="meta">64-bit · installs in a minute</div>
       </div>
       <div>
         <img class="shot shot-light" src="app-light.png" alt="StoreDesk making a bill, light mode" width="1920" height="1129">
@@ -196,8 +195,8 @@
           <b>Works offline</b><span>Everything stays on the computer. No account, no internet needed.</span>
         </div>
         <div class="feat">
-          <div class="qi" style="background:var(--tint-amber);color:var(--c-amber)"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div>
-          <b>Updates itself</b><span>New versions download quietly and install when you restart the app.</span>
+          <div class="qi" style="background:var(--tint-amber);color:var(--c-amber)"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg></div>
+          <b>Exact PDFs</b><span>Bills, notices and sheets saved as PDF exactly as designed, ready to print or share.</span>
         </div>
       </div>
     </section>
@@ -218,14 +217,14 @@
       <div class="card">
         <h2>Your data</h2>
         <p>Shop data lives in <kbd>Documents\StoreDesk Data</kbd> on each computer.</p>
-        <p>Use <b>Settings → Back up now</b> to copy it to a pen drive. Updating or reinstalling keeps your data.</p>
+        <p>Use <b>Settings → Back up now</b> to copy it to a pen drive. Reinstalling keeps your data.</p>
       </div>
     </section>
   </div>
 </main>
 
 <footer>
-  <span>StoreDesk</span><span>·</span><a href="https://github.com/storedesk-app/storedesk-app.github.io/releases">Release notes and all versions</a>
+  <span>StoreDesk Beta</span>
 </footer>
 
 <script>
@@ -237,7 +236,7 @@
       if (!exe || !/^https:\/\/github\.com\//.test(exe.browser_download_url)) return;
       document.getElementById('dl').href = exe.browser_download_url;
       const mb = Math.round(exe.size / 1048576);
-      document.getElementById('meta').textContent = 'Version ' + String(rel.tag_name).replace(/^v/, '') + ' · ' + mb + ' MB · 64-bit · updates itself';
+      document.getElementById('meta').textContent = 'Version ' + String(rel.tag_name).replace(/^v/, '') + ' · ' + mb + ' MB · 64-bit';
     })
     .catch(() => {});
 </script>
